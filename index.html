@@ -156,6 +156,7 @@
   .about::before{background-position:0 var(--dot,0px)}
   .js :is(.about .wrap>*,.sec h2,.sec .lede,.entry,.tile,.demo,.qs li,.notes details){opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
   .js .portrait{transition:none}
+  .js :is(.about .wrap>*,.sec h2,.sec .lede,.entry,.tile,.demo,.qs li,.notes details):not(.in){transition-delay:0s}
   .js :is(.about .wrap>*,.sec h2,.sec .lede,.entry,.tile,.demo,.qs li,.notes details).in{opacity:1;transform:none}
   .js .entry .thumb img,.js .entry .thumb .art{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
   .js .entry.in .thumb img,.js .entry.in .thumb .art{transform:none}
@@ -284,7 +285,8 @@
   .entry .links{gap:8px}
   .entry .tags{margin-bottom:12px}
   .thumb.fig{background:#fff}
-  .thumb.fig img{object-fit:cover}
+  .thumb.fig img{object-fit:contain}
+  .entry .thumb{align-self:start}
   .btn.soon{border-style:dashed;color:var(--muted);cursor:default;background:transparent}
   .btn.soon:hover{border-color:#cfc7b8;color:var(--muted)}
 </style>
@@ -426,7 +428,7 @@
     <div class="tiles">
       <div class="tile" style="--c:#1f5bb0"><h4>Linear algebra</h4><p>Eigendecomposition, SVD, pseudoinverse, Cholesky, matrix calculus, change of variables.</p></div>
       <div class="tile" style="--c:#2f86df"><h4>Probability and information theory</h4><p>Maximum likelihood, Bayes' rule, entropy, KL divergence, the ELBO.</p></div>
-      <div class="tile" style="--c:#4fb0f5"><h4>3D vision</h4><p>NeRF and 3D Gaussian Splatting: volume rendering, multi-view geometry</p></div>
+      <div class="tile" style="--c:#4fb0f5"><h4>3D vision</h4><p>NeRF and 3D Gaussian Splatting: volume rendering, multi-view geometry.</p></div>
       <div class="tile" style="--c:#8fd3ff"><h4>Generative models</h4><p>Diffusion, flow matching, detection transformers (DETRs) on 3D volumes.</p></div>
     </div>
   </div>
@@ -625,7 +627,7 @@
     const sibs=[...e.parentElement.children].filter(c=>c.matches(sel));
     e.style.setProperty("--d", Math.min(sibs.indexOf(e),5)*0.09+"s");
   });
-  const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  const io = new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle("in",x.isIntersecting)),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
   els.forEach(e=>io.observe(e));
   if(reduce) return;
 
