@@ -284,7 +284,7 @@
   .entry .links{gap:8px}
   .entry .tags{margin-bottom:12px}
   .thumb.fig{background:#fff}
-  .thumb.fig img{object-fit:contain;padding:8px}
+  .thumb.fig img{object-fit:cover}
   .btn.soon{border-style:dashed;color:var(--muted);cursor:default;background:transparent}
   .btn.soon:hover{border-color:#cfc7b8;color:var(--muted)}
 </style>
@@ -325,7 +325,7 @@
         <a class="btn" href="https://www.linkedin.com/in/shivam-chaudhary-2601b8183" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <div class="chips">
-        <span class="chip">Flow Matching</span><span class="chip">Diffusion Models</span><span class="chip">3D Vision</span><span class="chip">Inference-Time Guidance</span><span class="chip">Label-Efficient Learning</span>
+        <span class="chip">Flow Matching</span><span class="chip">Diffusion Models</span><span class="chip">3D Vision</span><span class="chip">Label-Efficient Learning</span><span class="chip">Inference-Time Guidance</span>
       </div>
     </div>
   </div>
@@ -390,7 +390,7 @@
     </article>
 
     <article class="entry">
-      <div class="thumb fig"><img src="assets/images/ct2us.jpg" alt="Qualitative comparison on CT-derived label maps. Columns: label map, SIMUS simulator, CycleGAN, SDEdit and SDM; only SDM produces realistic echo speckle while keeping the anatomy." onerror="this.remove()"></div>
+      <div class="thumb fig"><img src="assets/images/ct2us.jpg" alt="Qualitative comparison on CT-derived label maps. Columns: label map, SIMUS simulator, CycleGAN, SDEdit and SDM (ours). FID against real echocardiography, lower is better: SIMUS 284, CycleGAN 532, SDEdit 324, SDM 117." onerror="this.remove()"></div>
       <div>
         <h3>Label-Conditioned Diffusion Outperforms Pixel-Space Refinement for CT-Driven Echocardiography Synthesis in TEE Geometry</h3>
         <p class="meta"><b>Shivam Chaudhary</b>, Adarsh Raghunath, Sheethal Bhat, Andreas Maier &middot; Pattern Recognition Lab, FAU Erlangen-N&uuml;rnberg &middot; Siemens Healthineers</p>
@@ -426,8 +426,8 @@
     <div class="tiles">
       <div class="tile" style="--c:#1f5bb0"><h4>Linear algebra</h4><p>Eigendecomposition, SVD, pseudoinverse, Cholesky, matrix calculus, change of variables.</p></div>
       <div class="tile" style="--c:#2f86df"><h4>Probability and information theory</h4><p>Maximum likelihood, Bayes' rule, entropy, KL divergence, the ELBO.</p></div>
-      <div class="tile" style="--c:#4fb0f5"><h4>3D Vision</h4><p>NeRF and 3D Gaussian Splatting: volume rendering, multi-view geometry.</p></div>
-      <div class="tile" style="--c:#8fd3ff"><h4>Generative models in practice</h4><p>Diffusion, flow matching, detection transformers (DETRs) on 3D volumes.</p></div>
+      <div class="tile" style="--c:#4fb0f5"><h4>3D vision</h4><p>NeRF and 3D Gaussian Splatting: volume rendering, multi-view geometry</p></div>
+      <div class="tile" style="--c:#8fd3ff"><h4>Generative models</h4><p>Diffusion, flow matching, detection transformers (DETRs) on 3D volumes.</p></div>
     </div>
   </div>
 </section>
@@ -435,10 +435,10 @@
 <section class="sec" id="questions">
   <div class="wrap">
     <h2>Questions I'm starting from</h2>
-    <p class="lede">Open questions that follow from that groundwork, and that I would like to work on.</p>
+    <p class="lede">Open questions that follow from that groundwork, and that I would like to work on, with the aim of publishing the results at top-tier conferences such as NeurIPS, ICML, ICLR, CVPR, ICCV, and ECCV.</p>
     <ul class="qs">
       <li>Does the source distribution have to be Gaussian, and what does a better-matched source buy a flow matching model?</li>
-      <li>Can a pretrained 2D diffusion or flow model be lifted to multi-view-consistent 3D reconstruction through inference-time guidance, without retraining?</li>
+      <li>Can a pretrained 2D diffusion or flow model be guided at inference time to produce multi-view-consistent 3D reconstructions, without retraining?</li>
       <li>How can diffusion and flow models reconstruct and generate 3D scenes that stay consistent across views, even from sparse observations?</li>
     </ul>
   </div>
